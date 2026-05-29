@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Car Dealer Login</title>
+
+  <link rel="stylesheet" href="login.css">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="login-box">
+
+    <div class="logo">
+      <i class="fa-solid fa-car"></i>
+    </div>
+
+    <h2>Car Dealer Login</h2>
+
+    <form id="loginForm">
+
+      <div class="input-box">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter email" required>
+      </div>
+
+      <div class="input-box">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+      </div>
+
+      <button type="submit" onclick="login(event)">Login</button>
+
+      <p>
+        Don't have an account?
+        <a href="register.html">CREATE NOW</a>
+      </p>
+
+      <p id="msg"></p>
+
+    </form>
+
+  </div>
+
+<script>
+async function login(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const msg = document.getElementById("msg");
+
+  // Validation
+  if (!email || !password) {
+    msg.style.color = "red";
+    msg.textContent = "Email and Password cannot be blank!";
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:3000/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+
+      // Save login state
+      localStorage.setItem("isLoggedIn", "true");
+
+      msg.style.color = "green";
+      msg.textContent = "Login successful! Redirecting...";
+
+      setTimeout(() => {
+        window.location.href = "car.html";
+      }, 1000);
+
+    } else {
+      msg.style.color = "red";
+      msg.textContent = "Invalid email or password!";
+    }
+
+  } catch (error) {
+    console.error(error);
+
+    msg.style.color = "red";
+    msg.textContent = "Server error!";
+  }
+}
+</script>
+
+</body>
+</html>

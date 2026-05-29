@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Booking</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+    }
+
+    /* Header */
+    header{
+      background:#111;
+      color:white;
+      padding:20px;
+      text-align:center;
+    }
+
+    header h1{
+      font-size:38px;
+    }
+
+    /* Booking Section */
+    .booking-container{
+      width:90%;
+      max-width:600px;
+      margin:50px auto;
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .booking-container h2{
+      text-align:center;
+      margin-bottom:25px;
+      color:#222;
+    }
+
+    .input-box{
+      margin-bottom:20px;
+    }
+
+    .input-box label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+      color:#333;
+    }
+
+    .input-box input,
+    .input-box select,
+    .input-box textarea{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:16px;
+    }
+
+    .input-box textarea{
+      resize:none;
+      height:100px;
+    }
+
+    /* Button */
+    .book-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      background:#27ae60;
+      color:white;
+      font-size:18px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .book-btn:hover{
+      background:#1e8449;
+    }
+
+    /* Message */
+    #message{
+      text-align:center;
+      margin-top:20px;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+
+      .booking-container{
+        width:95%;
+        padding:20px;
+      }
+
+      header h1{
+        font-size:28px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Car Dealer Booking</h1>
+    <p>Book Your Dream Car Today</p>
+  </header>
+
+  <!-- Booking Form -->
+  <div class="booking-container">
+
+    <h2>Book a Car</h2>
+
+    <form id="bookingForm">
+
+      <!-- Name -->
+      <div class="input-box">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+
+      <!-- Email -->
+      <div class="input-box">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="input-box">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter phone number" required>
+      </div>
+
+      <!-- Car Selection -->
+      <div class="input-box">
+        <label>Select Car</label>
+
+        <select id="car" required>
+          <option value="">-- Select Car --</option>
+          <option>BMW X5</option>
+          <option>Audi A6</option>
+          <option>Mercedes C-Class</option>
+          <option>Toyota Fortuner</option>
+          <option>Range Rover</option>
+        </select>
+
+      </div>
+
+      <!-- Booking Date -->
+      <div class="input-box">
+        <label>Booking Date</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <!-- Address -->
+      <div class="input-box">
+        <label>Address</label>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="book-btn">
+        Book Now
+      </button>
+
+      <!-- Message -->
+      <p id="message"></p>
+
+    </form>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+
+    const bookingForm = document.getElementById("bookingForm");
+
+    bookingForm.addEventListener("submit", function(event){
+
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const car = document.getElementById("car").value;
+      const date = document.getElementById("date").value;
+      const message = document.getElementById("message");
+
+      // Validation
+      if(name === "" || email === "" || phone === "" || car === "" || date === ""){
+
+        message.style.color = "red";
+        message.innerHTML = "Please fill all required fields!";
+        return;
+
+      }
+
+      // Success Message
+      message.style.color = "green";
+      message.innerHTML = "Car Booking Successful!";
+
+      // Reset Form
+      bookingForm.reset();
+
+    });
+
+  </script>
+
+</body>
+</html>

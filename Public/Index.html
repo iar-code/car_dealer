@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Cars Collection</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 42px;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #ddd;
+    }
+
+    .container {
+      width: 90%;
+      margin: 40px auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 32px;
+    }
+
+    .cars {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      width: 300px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .brand {
+      color: #777;
+      font-size: 18px;
+    }
+
+    .car-name {
+      font-size: 24px;
+      margin: 10px 0;
+    }
+
+    .price {
+      color: #c0392b;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Luxury Cars Collection</h1>
+    <p>Find Your Dream Car Today</p>
+  </header>
+
+  <div class="container">
+    <h2>Featured Cars</h2>
+
+    <div class="cars">
+
+      <!-- BMW -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e"
+             alt="BMW X5">
+        <div class="card-content">
+          <div class="brand">BMW</div>
+          <div class="car-name">BMW X5</div>
+          <div class="price">₹65 Lakhs</div>
+        </div>
+      </div>
+
+      <!-- Audi -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6"
+             alt="Audi A6">
+        <div class="card-content">
+          <div class="brand">Audi</div>
+          <div class="car-name">Audi A6</div>
+          <div class="price">₹58 Lakhs</div>
+        </div>
+      </div>
+
+      <!-- Mercedes -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8"
+             alt="Mercedes C-Class">
+        <div class="card-content">
+          <div class="brand">Mercedes Car</div>
+          <div class="car-name">Mercedes C-Class</div>
+          <div class="price">₹72 Lakhs</div>
+          <!-- Mercedes -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8"
+             alt="Mercedes C-Class">
+             <!-- BMW -->
+      <div class="card">
+        <img src="car.jpg" alt="BMW">
+             
+        <div class="card-content">
+          <div class="brand">BMW Car</div>
+          <div class="car-name">BMW C-6</div>
+          <div class="price">₹80 Lakhs</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
+<button onclick="buyCar()">Buy Now</button>
+
+<script>
+function buyCar() {
+  alert("Car purchase page coming soon!");
+}
+</script>

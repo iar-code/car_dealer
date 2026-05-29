@@ -1,0 +1,64 @@
+/* Details */
+.details {
+  margin-top: 15px;
+  text-align: left;
+  font-size: 15px;
+  color: #444;
+}
+
+.details p {
+  margin: 6px 0;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.buy-btn,
+.book-btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Buy Button */
+.buy-btn {
+  background: #27ae60;
+  color: white;
+}
+
+.buy-btn:hover {
+  background: #1e8449;
+}
+
+/* Booking Button */
+.book-btn {
+  background: #2980b9;
+  color: white;
+}
+
+.book-btn:hover {
+  background: #21618c;
+}
+
+/* Read More */
+.more {
+  margin-top: 15px;
+}
+
+.more a {
+  text-decoration: none;
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.more a:hover {
+  text-decoration: underline;
+}
